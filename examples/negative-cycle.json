@@ -1,0 +1,15 @@
+{
+  "algorithm": "bellman_ford",
+  "graph": {
+    "n": 3,
+    "directed": true,
+    "edges": [
+      [0, 1, 1],
+      [1, 2, -2],
+      [2, 1, 1]
+    ]
+  },
+  "params": {
+    "source": 0
+  }
+}

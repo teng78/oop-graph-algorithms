@@ -1,0 +1,133 @@
+{
+  "dijkstra": {
+    "algorithm": "dijkstra",
+    "result": {
+      "distance": [
+        0,
+        3,
+        2,
+        6,
+        null
+      ],
+      "parent": [
+        null,
+        2,
+        0,
+        1,
+        null
+      ],
+      "parent_edge": [
+        null,
+        2,
+        1,
+        3,
+        null
+      ]
+    }
+  },
+  "flow-cancellation": {
+    "algorithm": "ford_fulkerson",
+    "result": {
+      "value": 2,
+      "edge_flow": [
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "source_side": [
+        0
+      ]
+    }
+  },
+  "vertex-cover": {
+    "algorithm": "vertex_cover",
+    "result": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "postman": {
+    "algorithm": "chinese_postman",
+    "result": {
+      "vertices": [
+        0,
+        1,
+        3,
+        1,
+        2,
+        0
+      ],
+      "edges": [
+        0,
+        3,
+        3,
+        1,
+        2
+      ],
+      "cost": 11
+    }
+  },
+  "christofides": {
+    "algorithm": "christofides",
+    "result": {
+      "vertices": [
+        0,
+        1,
+        2,
+        3,
+        0
+      ],
+      "edges": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cost": 4
+    }
+  },
+  "flower": {
+    "algorithm": "blossom",
+    "result": [
+      3,
+      4,
+      5
+    ]
+  },
+  "nonplanar": {
+    "algorithm": "dmp",
+    "result": {
+      "planar": false,
+      "rotation": null,
+      "faces": null,
+      "dual_edges": null
+    }
+  },
+  "negative-cycle": {
+    "error": "negative cycle reachable from source"
+  },
+  "decimal-weights": {
+    "algorithm": "dijkstra",
+    "result": {
+      "distance": [
+        0,
+        "1/10",
+        "3/10"
+      ],
+      "parent": [
+        null,
+        0,
+        1
+      ],
+      "parent_edge": [
+        null,
+        0,
+        1
+      ]
+    }
+  }
+}

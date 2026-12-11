@@ -1,0 +1,17 @@
+{
+  "algorithm": "dijkstra",
+  "graph": {
+    "n": 5,
+    "directed": true,
+    "edges": [
+      [0, 1, 7],
+      [0, 2, 2],
+      [2, 1, 1],
+      [1, 3, 3],
+      [2, 3, 9]
+    ]
+  },
+  "params": {
+    "source": 0
+  }
+}
