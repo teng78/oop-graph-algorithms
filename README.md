@@ -1,4 +1,9 @@
-[![GraphKit 有向图示例。实线为最短路 0 → 2 → 1 → 3，边权依次为 2、1、3。虚线为另外两条边，顶点 4 孤立。](.github/overview.svg)](examples/dijkstra.json)
+<a href="examples/dijkstra.json">
+  <picture>
+    <source media="(max-width: 600px)" srcset=".github/dijkstra-mobile.svg">
+    <img width="100%" src=".github/overview.svg" alt="GraphKit 有向图示例。实线为最短路 0 → 2 → 1 → 3，边权依次为 2、1、3。虚线为另外两条边，顶点 4 孤立。">
+  </picture>
+</a>
 
 **GraphKit** 提供从最短路到平面嵌入的 63 个图算法接口。学习图论时，可以用 Python 逐条核对最短路经过的边。批量验收时，可以用 JSON 传入图和参数，从命令行读取前驱数组、匹配或割集。
 

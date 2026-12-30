@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 202" width="360" height="202" role="img" aria-labelledby="title desc">
+  <title id="title">GraphKit · Dijkstra</title>
+  <desc id="desc">从 0 经 2 和 1 到 3 的代价是 6。虚线箭头 0 到 1 和 2 到 3 的边权分别为 7 和 9。4 为孤立顶点。</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#ac4116"/>
+    </marker>
+    <marker id="other" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 9 5 0 10Z" fill="#765d4e"/>
+    </marker>
+  </defs>
+  <rect width="360" height="202" fill="#ffefd2"/>
+  <g fill="#392219" font-family="Arial, sans-serif" font-weight="700">
+    <text x="16" y="26" font-size="22">GraphKit</text>
+    <text x="343" y="25" text-anchor="end" letter-spacing="2" font-size="13" fill="#96370f">DIJKSTRA</text>
+  </g>
+  <g fill="none" stroke="#765d4e" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#other)">
+    <path d="M57 101 187 68"/>
+    <path d="M165 160 285 124"/>
+  </g>
+  <g fill="none" stroke="#ac4116" stroke-width="3.5" marker-end="url(#arrow)">
+    <path d="M56 117 122 155"/>
+    <path d="M154 149 198 80"/>
+    <path d="M229 74 288 108"/>
+  </g>
+  <g stroke="#ac4116" fill="#fffaf0" stroke-width="2">
+    <circle cx="36" cy="106" r="17" fill="#ac4116"/>
+    <circle cx="144" cy="166" r="17"/>
+    <circle cx="210" cy="62" r="17"/>
+    <circle cx="309" cy="118" r="17" fill="#ac4116"/>
+    <circle cx="327" cy="59" r="14" stroke="#765d4e" stroke-dasharray="3 4"/>
+  </g>
+  <g font-family="Consolas, monospace" font-weight="700" text-anchor="middle" font-size="18" fill="#96370f">
+    <text x="36" y="112" fill="white">0</text>
+    <text x="144" y="172">2</text>
+    <text x="210" y="68">1</text>
+    <text x="309" y="124" fill="white">3</text>
+    <text x="327" y="65" fill="#654d3f">4</text>
+    <text x="77" y="155">2</text>
+    <text x="158" y="112">1</text>
+    <text x="269" y="79">3</text>
+    <text x="119" y="75" fill="#654d3f">7</text>
+    <text x="230" y="164" fill="#654d3f">9</text>
+  </g>
+</svg>
