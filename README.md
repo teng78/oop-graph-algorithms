@@ -1,24 +1,51 @@
-[![GraphKit · Dijkstra 示例的最短路为 0 → 2 → 1 → 3，总权重 6，顶点 4 不可达。](.github/overview.svg)](examples/dijkstra.json)
+[![GraphKit 有向图示例。实线为最短路 0 → 2 → 1 → 3，边权依次为 2、1、3。虚线为另外两条边，顶点 4 孤立。](.github/overview.svg)](examples/dijkstra.json)
 
-**GraphKit** 收录了从最短路到平面嵌入的 63 个算法接口，都能用 Python 对象或 JSON 调用。结果保留路径、边编号、匹配或割集，方便逐步复核。
+**GraphKit** 提供从最短路到平面嵌入的 63 个图算法接口。学习图论时，可以用 Python 逐条核对最短路经过的边。批量验收时，可以用 JSON 传入图和参数，从命令行读取前驱数组、匹配或割集。
 
-**[算法索引](docs/algorithms.md)** · [输入样例](examples/) · [预期输出](examples/expected.json) · [离线验收](#从零验收)
+**[算法索引](docs/algorithms.md)** · [Python 示例](#用-python-还原最短路) · [9 份输入样例](examples/) · [预期输出](examples/expected.json) · [离线验收](#从零验收)
 
-在 [Dijkstra 样例](examples/dijkstra.json)中，从顶点 0 到 3 的最短路是 **0 → 2 → 1 → 3**，总权重为 **2 + 1 + 3 = 6**。顶点 4 不可达，输出中的距离为 `null`。
+图中从 0 到 3 有三条路。只走两条边，经过 1 的代价是 `7 + 3 = 10`，经过 2 则是 `2 + 9 = 11`。多走一条边，沿实线走 **0 → 2 → 1 → 3**，代价降到 **2 + 1 + 3 = 6**。点击上图可查看 [Dijkstra 的原始输入](examples/dijkstra.json)。
 
-本库按程龚《图论与算法》第 1–10 章组织，另收录配套课件的单源与多源最短路、竞赛图构造。算法索引列出了教材编号、输入条件、返回格式和复杂度。
+## 用 Python 还原最短路
 
-## 从零验收
-
-需要 Git 和带有 `venv`、`ensurepip` 的 Python 3.10 或更高版本。下列命令克隆项目并完成验收。Linux/macOS 若只提供 `python3`，将命令中的 `python` 换成 `python3`。
+准备 Git 和带有 `venv`、`ensurepip` 的 Python 3.10 或更高版本。Linux/macOS 若只提供 `python3`，将下面的 `python` 换成 `python3`。
 
 ```sh
 git clone https://github.com/teng78/oop-graph-algorithms.git
 cd oop-graph-algorithms
+python scripts/run.py run examples/dijkstra.json
+```
+
+最后一条命令会自动准备离线环境并打印[完整 JSON 结果](#助教或-agent-如何添加用例)。在仓库根目录启动 `.venv/bin/python`（Windows 用 `.\.venv\Scripts\python.exe`），粘贴下面的代码，直接从结果对象取出一条路径。
+
+```python
+from graphkit import DiGraph, ShortestPaths
+
+edges = [(0, 1, 7), (0, 2, 2), (2, 1, 1), (1, 3, 3), (2, 3, 9)]
+paths = ShortestPaths(DiGraph(5, edges)).dijkstra(source=0)
+route = paths.path_to(3)
+print(route.vertices, route.edges, route.cost)
+print(paths.path_to(4))
+```
+
+```text
+[0, 2, 1, 3] [1, 2, 3] 6
+None
+```
+
+第一行依次是顶点、边编号和总权重。边从 0 开始编号，因此 `edges[1]` 是第一段 `0 → 2`。孤立顶点 4 没有路径，[`path_to(4)`](graphkit/paths.py#L16-L27) 返回 `None`，JSON 中的 `distance[4]` 则是 `null`。
+
+**试改一条边。** 将最后的 `(2, 3, 9)` 改为 `(2, 3, 3)`，重新运行代码。现在走 **0 → 2 → 3** 只要 5，边编号变为 `[1, 4]`。[Dijkstra](graphkit/paths.py#L67-L79) 要求所有边权非负，含负权边时可查看 [Bellman–Ford 的适用条件](docs/algorithms.md#路径与生成树)。
+
+## 从零验收
+
+克隆后，在仓库根目录执行以下命令即可验收。可以跳过上面的示例。
+
+```sh
 python scripts/run.py check
 ```
 
-`check` 首次运行会在仓库内创建 `.venv`，用固定 SHA-256 校验并离线安装随仓库附带的 NetworkX wheel，然后依次执行 28 项单元/性质测试与 9 个独立 CLI 样例。后续运行复用该环境。成功时单元测试显示 `OK`，末行是 `9 CLI cases passed`，进程退出码为 `0`。任何测试失败都会返回非零退出码。克隆完成后，整个验收过程均可断网运行。
+首次运行 `scripts/run.py` 时，脚本会在仓库内创建 `.venv`，用固定 SHA-256 校验并离线安装随仓库附带的 NetworkX wheel。后续运行复用该环境。`check` 依次执行 28 项单元及性质测试与 9 个独立 CLI 样例。成功时单元测试显示 `OK`，末行是 `9 CLI cases passed`，进程退出码为 `0`。任何测试失败都会返回非零退出码。克隆完成后，整个验收过程均可断网运行。
 
 ### 常用命令
 
@@ -58,7 +85,9 @@ Linux/macOS 也可以运行 `sh scripts/run.sh check`。Windows PowerShell 可�
 {"algorithm":"dijkstra","result":{"distance":[0,3,2,6,null],"parent":[null,2,0,1,null],"parent_edge":[null,2,1,3,null]}}
 ```
 
-从 0 到 3 的路径为 `0 → 2 → 1 → 3`，经过边 `[1, 2, 3]`，总权重为 6。顶点 4 不可达，对应距离为 `null`。如果要用管道输入，POSIX shell 可以运行 `python3 scripts/run.py run - < examples/dijkstra.json`，PowerShell 可以运行 `Get-Content -Raw examples/dijkstra.json | python scripts/run.py run -`。
+从终点 3 反查 `parent`，依次读到 1、2、0。对同一串顶点 3、1、2 查询 `parent_edge`，得到 3、2、1。把这个顺序反过来，就是 Python 返回的边编号 `[1, 2, 3]`。
+
+如果要用管道输入，POSIX shell 可以运行 `python3 scripts/run.py run - < examples/dijkstra.json`，PowerShell 可以运行 `Get-Content -Raw examples/dijkstra.json | python scripts/run.py run -`。
 
 | 字段 | 约定 |
 | --- | --- |
@@ -82,6 +111,8 @@ Windows 对应解释器为 `.venv\Scripts\python.exe`。多解问题可检查证
 
 ## 课程覆盖
 
+本库按程龚《图论与算法》第 1–10 章组织，另收录配套课件的单源与多源最短路、竞赛图构造。[算法索引](docs/algorithms.md)列出了教材编号、输入条件、返回格式和复杂度。
+
 | 教材章节 | 主要内容 |
 | --- | --- |
 | 1 图的基本概念 | 邻接/关联矩阵、诱导子图、删边、补图、交、并、不交并、联和同构映射。 |
@@ -102,16 +133,10 @@ Windows 对应解释器为 `.venv\Scripts\python.exe`。多解问题可检查证
 
 `Graph` 保存无向边，`DiGraph` 继承相同的存储和校验接口，并按弧的方向生成邻接表。`Edge` 是冻结的数据类。`ShortestPaths`、`Matching`、`Routes` 等求解器通过构造函数接收图。一次调用的访问标记、残量或染色状态都保存在调用内部，同一图可以反复用于不同算法。`Walk`、`Distances`、`SearchTree` 和 `Flow` 等结果对象保留复核所需的信息。
 
-在仓库根目录用项目虚拟环境执行下面的 Python 代码。
+除了上面的最短路，还可以在同一虚拟环境中检查匹配的大小，以及邮递员路线是否覆盖全部边。
 
 ```python
-from graphkit import DiGraph, Graph, Matching, Routes, ShortestPaths
-
-roads = DiGraph(4, [(0, 1, 7), (0, 2, 2), (2, 1, 1), (1, 3, 3)])
-distances = ShortestPaths(roads).dijkstra(source=0)
-route = distances.path_to(3)
-assert route.vertices == [0, 2, 1, 3]
-assert route.cost == 6
+from graphkit import Graph, Matching, Routes
 
 flower = Graph(6, [(0, 1), (1, 2), (2, 0), (0, 3), (1, 4), (2, 5)])
 assert len(Matching(flower).blossom()) == 3
